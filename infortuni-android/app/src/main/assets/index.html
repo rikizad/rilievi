@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f5552">
+<title>Rilievo infortuni ferroviari</title>
+<meta name="claude:search" content="Modulo per telefono, in italiano, per il rilievo di infortuni in stazione o a bordo treno. Si compilano schede su intervento, persone coinvolte, luogo, treno e carrozza, condizioni ambientali, schizzo, dinamica e comunicazioni, con fascicolo fotografico finale. Mostra il rapporto finito e lo esporta. Intestazione verde petrolio e schede bianche.">
+<link rel="icon" href="icon-192.png">
+<script src="nativo.js"></script>
+<style>
+:root{--b:#0f5552;--b2:#e2f0ef;--r:#b3261e;--g:#1e7b34;--t:#1b1b1b;--m:#5d6670}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.4 system-ui,-apple-system,Roboto,sans-serif;color:var(--t);background:#f4f6f9}
+header{position:sticky;top:0;z-index:5;background:var(--b);color:#fff;padding:10px 12px 8px;padding-top:max(10px,env(safe-area-inset-top))}
+header h1{font-size:18px;margin:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hrow{display:flex;align-items:center;gap:6px}
+.hb{background:transparent;border:0;color:#fff;font-size:22px;padding:2px 8px;line-height:1}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;border:1px solid #ffffff70;background:transparent;color:#fff;border-radius:16px;padding:6px 12px;font-size:14px}
+.tabs button.on{background:#fff;color:var(--b);font-weight:600}
+main{padding:12px;padding-bottom:96px;max-width:820px;margin:auto}
+h2{font-size:20px;margin:4px 0 12px;color:var(--b)}
+.card{background:#fff;border-radius:10px;padding:12px;margin-bottom:12px;box-shadow:0 1px 3px #0002}
+.card h3{margin:0 0 10px;font-size:16px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.fl{margin-bottom:10px}
+.fl>span{display:block;font-size:13px;color:var(--m);margin-bottom:3px}
+input,select,textarea{width:100%;font:inherit;padding:10px;border:1px solid #c5ccd6;border-radius:8px;background:#fff;color:inherit}
+textarea{resize:vertical}
+.row{display:flex;gap:6px;align-items:stretch}.row>input,.row>textarea{flex:1}
+.row>.btn{margin:0;flex:none;align-self:flex-start;min-height:44px}
+.btn{display:inline-block;border:0;border-radius:8px;padding:12px 14px;font:inherit;font-weight:600;background:var(--b);color:#fff;margin:4px 4px 4px 0;cursor:pointer}
+.btn.s{background:var(--b2);color:var(--b)}
+.btn.d{background:#fde8e6;color:var(--r)}
+.btn.sm{padding:8px 10px;font-size:14px}
+.blk{display:block;width:100%}
+fieldset{border:1px solid #c5ccd6;border-radius:8px;margin:0 0 10px;padding:4px 10px}
+legend{font-size:13px;color:var(--m)}
+.chk{display:flex;gap:10px;align-items:center;padding:6px 0}
+.chk input{width:22px;height:22px;flex:none}
+.nav{position:fixed;bottom:0;left:0;right:0;display:flex;gap:8px;padding:8px 12px;padding-bottom:max(8px,env(safe-area-inset-bottom));background:#fff;box-shadow:0 -1px 4px #0002;z-index:4}
+.nav .btn{flex:1;margin:0}
+.badge{font-size:12px;padding:2px 8px;border-radius:10px;background:#fff3cd;color:#7a5a00;white-space:nowrap}
+.badge.ok{background:#e3f4e7;color:var(--g)}
+.vitem{cursor:pointer}
+.vitem .t{font-weight:600}
+.hint{color:var(--m);font-size:14px;margin:4px 0 10px}
+.firma img{display:block;max-width:100%;height:90px;border:1px dashed #aaa;border-radius:6px;background:#fff;margin-bottom:4px}
+#modal .bg{position:fixed;inset:0;background:#0008;z-index:20;display:flex;align-items:flex-end;justify-content:center}
+#modal .box{background:#fff;width:100%;max-width:820px;max-height:92vh;overflow:auto;border-radius:14px 14px 0 0;padding:14px;padding-bottom:max(14px,env(safe-area-inset-bottom))}
+.sk-tools{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px}
+.sk-tools button{border:1px solid #c5ccd6;background:#fff;border-radius:8px;padding:8px 10px;font-size:14px;color:inherit}
+.sk-tools button.on{background:var(--b);color:#fff;border-color:var(--b)}
+.sk-tools select{width:auto;padding:6px}
+canvas.sk{display:block;width:100%;background:#fff;border:1px solid #c5ccd6;border-radius:8px;touch-action:none}
+canvas.dn{display:block;width:100%;max-width:380px;background:#fff;border:1px solid #c5ccd6;border-radius:8px;touch-action:manipulation}
+canvas.fc{display:block;width:100%;height:220px;border:1px solid #c5ccd6;border-radius:8px;touch-action:none;background:#fff}
+.foto img{width:100%;border-radius:8px;display:block;margin-bottom:6px}
+pre.txt{white-space:pre-wrap;font:14px/1.45 system-ui,sans-serif;background:#f7f7f7;padding:10px;border-radius:8px}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:20px;z-index:30;font-size:14px;max-width:90%}
+.occ{margin-top:14px;padding-top:10px;border-top:2px solid var(--b2)}.occ h4{margin:0 0 8px;color:var(--b)}.sub{border-left:4px solid var(--b);background:#f7f9fc;border-radius:8px;padding:10px;margin-bottom:10px}.sub h3{font-size:15px}
+.warn{background:#fff3cd;color:#5c4400;padding:10px;border-radius:8px;margin-bottom:12px;font-size:14px}#cerca{margin:0 0 10px}
+.cop{background:#fff;border-radius:10px;padding:12px;margin-bottom:12px;box-shadow:0 1px 3px #0002}
+.mv{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.manca{margin:0;padding-left:20px;font-size:15px}
+#vista{position:fixed;inset:0;z-index:15;background:#e9ecef;overflow:auto;-webkit-overflow-scrolling:touch}
+#vista .bar{position:sticky;top:0;z-index:2;background:var(--b);color:#fff;display:flex;align-items:center;gap:6px;padding:10px 12px;padding-top:max(10px,env(safe-area-inset-top))}
+#vista .bar b{flex:1;font-size:17px}
+#vista .bar .btn{margin:0;background:#fff;color:var(--b)}
+</style>
+</head>
+<body>
+<header id="top"></header>
+<main id="app"></main>
+<div id="modal"></div>
+<div id="vista" hidden></div>
+<input type="file" id="fCam" accept="image/*" capture="environment" hidden>
+<input type="file" id="fGal" accept="image/*" multiple hidden>
+<input type="file" id="fImp" accept=".html,.htm,.json,text/html,application/json" hidden>
+<script>
+'use strict';
+const VERSIONE='1.0',APP='rilievi-infortuni',NOME='Rilievo infortuni ferroviari';
+// Stazioni per provincia, con il comune. Fonte: rfi.it/it/stazioni.html, consultato il 29/12/2026
+const STAZIONI={"Genova": [["Arenzano","Arenzano"],["Bogliasco","Bogliasco"],["Borgo Fornari per Voltaggio","Ronco Scrivia"],["Busalla","Busalla"],["Camogli-S.Fruttuoso","Camogli"],["Campo Ligure-Masone","Campo Ligure"],["Cavi","Lavagna"],["Chiavari","Chiavari"],["Cogoleto","Cogoleto"],["Genova Acquasanta","Genova"],["Genova Bolzaneto","Genova"],["Genova Borzoli","Genova"],["Genova Brignole","Genova"],["Genova Cornigliano","Genova"],["Genova Costa di Sestri Ponente","Genova"],["Genova Granara","Genova"],["Genova Nervi","Genova"],["Genova Pegli","Genova"],["Genova Piazza Principe","Genova"],["Genova Piazza Principe Sotterranea","Genova"],["Genova Pontedecimo","Genova"],["Genova Pra","Genova"],["Genova Quarto dei Mille","Genova"],["Genova Quinto al Mare","Genova"],["Genova Rivarolo","Genova"],["Genova S.Biagio","Genova"],["Genova Sampierdarena","Genova"],["Genova Sestri Ponente Aeroporto","Genova"],["Genova Sturla","Genova"],["Genova Vesima","Genova"],["Genova Via di Francia","Genova"],["Genova Voltri","Genova"],["Isola del Cantone","Isola del Cantone"],["Lavagna","Lavagna"],["Mele","Mele"],["Moneglia","Moneglia"],["Mulinetti","Recco"],["Piano Orizzontale dei Giovi","Serra Riccò"],["Pietrabissara","Isola del Cantone"],["Pieve Ligure","Pieve Ligure"],["Pontetto","Pieve Ligure"],["Rapallo","Rapallo"],["Recco","Recco"],["Riva Trigoso","Sestri Levante"],["Ronco Scrivia","Ronco Scrivia"],["Rossiglione","Rossiglione"],["S.Margherita Ligure-Portofino","Santa Margherita Ligure"],["Sestri Levante","Sestri Levante"],["Sori","Sori"],["Zoagli","Zoagli"]],
+"Imperia": [["Airole","Airole"],["Bevera","Ventimiglia"],["Bordighera","Bordighera"],["Diano","Diano Marina"],["Imperia","Imperia"],["Olivetta-S.Michele","Olivetta San Michele"],["Sanremo","Sanremo"],["Taggia-Arma","Taggia"],["Vallecrosia","Camporosso"],["Ventimiglia","Ventimiglia"]],
+"La Spezia": [["Arcola","Arcola"],["Bonassola","Bonassola"],["Ca' di Boschetti","La Spezia"],["Corniglia","Vernazza"],["Deiva Marina","Deiva Marina"],["Framura","Framura"],["La Spezia Centrale","La Spezia"],["La Spezia Migliarina","La Spezia"],["Levanto","Levanto"],["Luni","Castelnuovo Magra"],["Manarola","Riomaggiore"],["Monterosso","Monterosso al Mare"],["Riomaggiore","Riomaggiore"],["S.Stefano di Magra","Santo Stefano di Magra"],["Sarzana","Sarzana"],["Vernazza","Vernazza"],["Vezzano Ligure","Vezzano Ligure"]],
+"Savona": [["Alassio","Alassio"],["Albenga","Albenga"],["Albisola","Albisola Superiore"],["Altare","Altare"],["Andora","Andora"],["Borghetto S.Spirito","Borghetto Santo Spirito"],["Borgio Verezzi","Borgio Verezzi"],["Bragno","Cairo Montenotte"],["Cairo Montenotte","Cairo Montenotte"],["Celle","Celle Ligure"],["Cengio","Cengio"],["Ceriale","Ceriale"],["Dego","Dego"],["Ferrania","Cairo Montenotte"],["Finale Ligure Marina","Finale Ligure"],["Laigueglia","Laigueglia"],["Loano","Loano"],["Piana","Piana Crixia"],["Pietra Ligure","Pietra Ligure"],["Quiliano-Vado Ligure","Quiliano"],["Rocchetta Cairo","Cairo Montenotte"],["S.Giuseppe di Cairo","Cairo Montenotte"],["Santuario","Savona"],["Savona","Savona"],["Spotorno-Noli","Spotorno"],["Varazze","Varazze"]],
+"Alessandria": [["Acqui Terme","Acqui Terme"],["Alessandria","Alessandria"],["Alice Belcolle","Alice Bel Colle"],["Arquata Scrivia","Arquata Scrivia"],["Balzola","Balzola"],["Bistagno","Bistagno"],["Borgo S.Martino","Borgo San Martino"],["Borgoratto","Borgoratto Alessandrino"],["Casale Monferrato","Casale Monferrato"],["Cassine","Cassine"],["Felizzano","Felizzano"],["Frugarolo-Boscomarengo","Frugarolo"],["Giarole","Giarole"],["Merana","Merana"],["Molare","Ovada"],["Mombaldone-Roccaverano","Mombaldone"],["Montechiaro-Denice","Montechiaro d'Acqui"],["Morano sul Po","Morano sul Po"],["Novi Ligure","Novi Ligure"],["Ovada","Ovada"],["Pontecurone","Pontecurone"],["Ponti","Ponti"],["Pozzolo Formigaro","Pozzolo Formigaro"],["Prasco-Cremolino","Prasco"],["Rigoroso","Arquata Scrivia"],["S.Giuliano Piemonte","Alessandria"],["Serravalle Scrivia","Serravalle Scrivia"],["Solero","Solero"],["Spigno","Spigno Monferrato"],["Spinetta","Alessandria"],["Strevi","Strevi"],["Terzo-Montabone","Terzo"],["Tortona","Tortona"],["Valenza","Valenza"],["Valmadonna","Alessandria"],["Visone","Visone"]]};
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const LET='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const pad=n=>String(n).padStart(2,'0');
+const oggi=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const adesso=()=>{const d=new Date();return pad(d.getHours())+':'+pad(d.getMinutes())};
+const fmtD=s=>{if(!s)return '';const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s);return m?m[3]+'/'+m[2]+'/'+m[1]:s};
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
+
+/* ---------- archivio sul telefono (IndexedDB) ---------- */
+let DB=null;const MEM={verbali:new Map(),foto:new Map()};
+function openDB(){return new Promise(res=>{try{const r=indexedDB.open('rilievi-infortuni',1);
+r.onupgradeneeded=()=>{const d=r.result;d.createObjectStore('verbali',{keyPath:'id'});d.createObjectStore('foto',{keyPath:'id'}).createIndex('vid','vid')};
+r.onsuccess=()=>{DB=r.result;res()};r.onerror=()=>res();}catch(e){res()}})}
+function tx(st,mode,fn){return new Promise((res,rej)=>{const t=DB.transaction(st,mode);let out;const r=fn(t.objectStore(st));if(r)r.onsuccess=()=>out=r.result;t.oncomplete=()=>res(out);t.onerror=()=>rej(t.error)})}
+const dbAll=st=>DB?tx(st,'readonly',s=>s.getAll()):Promise.resolve([...MEM[st].values()]);
+const dbPut=(st,v)=>DB?tx(st,'readwrite',s=>s.put(v)):Promise.resolve(MEM[st].set(v.id,v));
+const dbDel=(st,k)=>DB?tx(st,'readwrite',s=>s.delete(k)):Promise.resolve(MEM[st].delete(k));
+const fotoDi=vid=>DB?tx('foto','readonly',s=>s.index('vid').getAll(vid)).then(a=>a.sort((x,y)=>x.n-y.n)):Promise.resolve([...MEM.foto.values()].filter(f=>f.vid===vid).sort((x,y)=>x.n-y.n));
+
+/* ---------- struttura del modulo (dal modello di rapporto, revisione 23F) ---------- */
+const F=(k,l,t='text',o,se)=>({k,l,t,o,se});
+const SN=['Sì','No'],ha=(k,v)=>x=>(x[k]||[]).includes(v);
+const altro=(k,l='Altro: specificare')=>F(k+'_altro',l,'text',null,ha(k,'Altro'));
+const INF='Infortunato / persona ferita',PF='Personale ferroviario';
+const isPF=ha('ruolo',PF),isMac=x=>isPF(x)&&x.mansione==='Macchinista',isCap=x=>isPF(x)&&x.mansione==='Capotreno',isAb=x=>isMac(x)||isCap(x);
+const SEZ=[
+{id:'intervento',t:'Intervento',f:[
+ F('protocollo','Numero di protocollo'),F('data','Data dell\'intervento','date'),F('ora','Ora dell\'intervento','time'),
+ F('prov','Provincia','sel',[...Object.keys(STAZIONI),'Altra']),F('stazione','Stazione / località','staz'),F('comune','Comune'),
+ F('pattuglia','Pattuglia intervenuta'),F('operatori','Operatori intervenuti (nominativi)','area',2),
+ F('ora_arrivo','Ora di arrivo sul posto','time'),F('reparto','Territorio / reparto di competenza'),
+ F('chiamata','Origine e tipologia della chiamata','multi',['Sala operativa','RFI','118 / soccorritori','Ad iniziativa','Personale ferroviario','Impresa ferroviaria','Cittadino / utente']),
+ F('chiamata_da','Chiamata ricevuta da (nominativo / qualifica)'),F('chiamata_rec','Recapito / riferimento della comunicazione'),
+ F('enti','Enti e soggetti presenti o intervenuti','multi',['118 / ambulanza','Vigili del Fuoco','Carabinieri','Guardia di Finanza','Polizia Locale','Polizia Scientifica','Altre Forze di polizia','PSAL (ASL)','Personale FS / ferroviario','FS Security','Altro']),altro('enti'),
+ F('enti_presenti','Già presente all\'arrivo (indicare soggetto)'),F('enti_dopo','Intervenuto successivamente (indicare soggetto)'),
+ F('enti_ora','Ora di arrivo / intervento','time'),F('enti_ref','Referente / responsabile presente'),
+ F('note_int','Annotazioni sull\'intervento','area',4)]},
+{id:'persone',t:'Persone coinvolte',rep:'persone',hint:'Una scheda per ogni persona: aggiungine quante ne servono.',
+ adds:[['+ Infortunato',INF],['+ Testimone','Testimone'],['+ Macchinista',PF,'Macchinista'],['+ Capotreno',PF,'Capotreno'],['+ Altro personale',PF,'Altro personale'],['+ Accompagnatore','Accompagnatore'],['+ Altra persona','Altro soggetto coinvolto']],
+ lab:(x,i)=>pRuolo(x)+': '+(nome(x)||'da compilare'),f:[
+ F('ruolo','La persona è','multi',[INF,'Testimone','Accompagnatore',PF,'Altro soggetto coinvolto']),
+ F('cognome','Cognome'),F('nome','Nome'),F('nascita_luogo','Luogo di nascita'),F('nascita_data','Data di nascita','date'),
+ F('residenza','Residenza / domicilio','area',2),F('telefono','Telefono'),F('email','E-mail / PEC'),
+ F('documento','Documento di identità (tipo e numero)'),F('doc_ril','Rilasciato da / data rilascio'),F('doc_scad','Data di scadenza','date'),
+ F('mansione','Mansione','sel',['Macchinista','Capotreno','Altro personale'],isPF),F('qualifica','Qualifica / mansione (specificare)','text',null,x=>isPF(x)&&(x.mansione==='Altro personale'||!!x.qualifica)),
+ F('datore','Datore di lavoro / impresa','text',null,isPF),
+ F('lic_n','Patente ANSFISA n.','text',null,isMac),F('lic_ril','Patente ANSFISA: data di rilascio','date',null,isMac),F('lic_scad','Scadenza patente ANSFISA','date',null,isMac),
+ F('cap_n','Abilitazione di capotreno: tipo e numero','text',null,isCap),F('cap_ril','Abilitazione di capotreno: rilasciata da, il','text',null,isCap),F('cap_scad','Abilitazione di capotreno: scadenza','date',null,isCap),
+ F('ab_linea','Abilitato alla linea dell\'evento','sel',['Sì','No','Da verificare'],isAb),F('ab_linee','Abilitazione alla linea (n. / linee)','area',2,isAb),F('ab_ril','Abilitazione alla linea: rilasciata da, il','text',null,isAb),F('ab_scad','Scadenza abilitazione alla linea','date',null,isAb),
+ F('ferito','Ferito','sel',SN),F('ambulanza','Soccorso da ambulanza','sel',SN,x=>x.ferito==='Sì'),
+ F('assistenza','Pubblica Assistenza intervenuta','text',null,x=>x.ambulanza==='Sì'&&x.ferito==='Sì'),F('ps','Pronto Soccorso di destinazione','text',null,x=>x.ferito==='Sì'),
+ F('verbale','Sentito a verbale','sel',SN),F('note','Note','area')]},
+{id:'luogo',t:'Luogo dell\'evento',hint:'Stazione e comune sono quelli della sezione Intervento: se li cambi qui, cambiano anche là.',f:[
+ F('prov','Provincia','sel',[...Object.keys(STAZIONI),'Altra']),F('stazione','Stazione ferroviaria','staz'),F('comune','Comune'),
+ F('linea','Linea ferroviaria'),F('binario','Binario'),F('marciapiede','Marciapiede'),F('punto','Punto preciso dell\'evento','area',2),F('gps','Coordinate / riferimento planimetrico','gps'),
+ F('area','Area interessata','multi',['Interno della stazione','Area esterna della stazione','Marciapiede ferroviario','Atrio','Sottopasso','Sovrappasso','Scale','Ascensore','Area accesso binari','Altro']),altro('area'),
+ F('contesto','Tipologia e contesto','multi',['A bordo del treno','Durante la salita','Durante la discesa','Sul marciapiede','Durante l\'attraversamento','In prossimità del convoglio','In area ferroviaria esterna','Altro']),altro('contesto')]},
+{id:'treno',t:'Treno e carrozza',hint:'Se nell\'evento non è coinvolto un treno, segna la casella qui sotto.',f:[
+ F('no_treno','Nessun treno coinvolto / non pertinente','chk'),
+ ...[F('treno','Numero commerciale del treno'),F('treno_cat','Categoria / tipologia del servizio'),F('impresa','Impresa ferroviaria'),
+ F('treno_data','Data del servizio','date'),F('treno_ora','Ora del servizio / transito','time'),F('treno_da','Stazione di provenienza'),F('treno_a','Stazione di destinazione'),F('treno_dir','Direzione di marcia'),
+ F('carr_n','Numero progressivo della carrozza'),F('carr_id','Numero identificativo della vettura'),
+ F('carr_tipo','Carrozza / veicolo','multi',['POP','Rock','Vivalto','Media percorrenza','Merci cisterna','Merci carro normale','Pianale','Locomotiva','Piano singolo','Doppio piano','Motrice','Rimorchio','Semipilota','Altro']),altro('carr_tipo'),
+ F('interno','Punto preciso all\'interno del convoglio','multi',['Vestibolo','Porta di accesso','Gradini','Corridoio','Zona sedute','Posto a sedere','Piano superiore','Piano inferiore','Intercomunicante','Altro']),altro('interno')]
+ .map(f=>({...f,se:x=>!x.no_treno&&(!f.se||f.se(x))}))]},
+{id:'ambiente',t:'Condizioni ambientali',hint:'Per eventi all\'interno del convoglio, indica "non pertinente" per le condizioni esterne che non incidono sul luogo dell\'evento.',f:[
+ F('meteo','Condizioni climatiche','multi',['Sereno','Nuvoloso','Pioggia','Neve','Nebbia','Vento','Grandine','Non rilevabile / non pertinente']),
+ F('piano','Condizioni del piano di calpestio / superficie','multi',['Asciutto','Bagnato','Scivoloso','Presenza di liquidi','Presenza di ostacoli','Presenza di dislivelli','Irregolare / dissestato','Non pertinente']),
+ F('superficie','Tipologia della superficie','multi',['Asfalto','Cemento','Marmo','Piastrellato','Gommato','Metallico','Pavimentazione ferroviaria / banchina','Altro']),altro('superficie'),
+ F('luce','Illuminazione','multi',['Naturale sufficiente','Artificiale sufficiente','Insufficiente','Assente','Non pertinente']),
+ F('elementi','Elementi presenti nell\'area','multi',['Segnaletica','Corrimano','Strisce antiscivolo','Barriere / delimitazioni','Arredi / panchine','Ostacoli','Materiali depositati','Altro']),altro('elementi'),
+ F('descr_area','Descrizione dell\'area','area',5),F('tracce','Descrizione delle tracce lasciate dall\'evento','area',5)]},
+{id:'schizzo',t:'Schizzo planimetrico',special:'schizzo',f:[F('note_sk','Note allo schizzo','area')]},
+{id:'rilievi',t:'Rilievi',f:[
+ F('ril','Rilievi descrittivi','multi',['Descrizione dell\'area effettuata','Punto esatto individuato','Misurazioni effettuate','Presenza di tracce / residui','Presenza di oggetti / ostacoli','Verifica di strutture / impianti','Nessun ulteriore rilievo']),
+ F('constatato','Descrizione oggettiva di quanto constatato sul posto','area',7),
+ F('foto_tipi','Rilievi fotografici','multi',['Fotografie panoramiche','Fotografie di dettaglio','Fotografie del punto dell\'infortunio','Fotografie del convoglio / carrozza','Fotografie della pavimentazione / ostacoli','Altre fotografie']),
+ F('foto_nota','Le foto si inseriscono nell\'ultima sezione, "Fascicolo fotografico". Il numero complessivo lo calcola l\'app.','nota'),
+ F('foto_supp','Supporto / modalità di acquisizione'),F('foto_rif','Riferimento file / repertorio'),F('foto_aut','Autore / operatore'),
+ F('plan','Rilievi planimetrici','multi',['Planimetria della zona','Schizzo descrittivo','Individuazione del punto esatto','Misurazioni riportate','Elaborato allegato']),
+ F('plan_descr','Descrizione / riferimento dell\'elaborato'),F('plan_n','Numero allegato'),F('note_ril','Note','area')]},
+{id:'dinamica',t:'Dinamica',bozza:1,hint:'Distingui quanto hai constatato direttamente, quanto è stato riferito dalle persone e quanto è desunto dagli elementi raccolti.',f:[
+ F('fonti','Fonte delle informazioni','multi',['Constatazione diretta degli operatori','Verbale dell\'infortunato (se acquisito)','Verbali dei testimoni (se acquisiti)','Informazioni del personale ferroviario','Documentazione / immagini','Altra fonte']),
+ F('circ','Circostanze / modalità dell\'evento','multi',['Caduta','Scivolamento','Inciampo','Urto contro struttura / oggetto','Perdita di equilibrio','Durante salita / discesa','Durante movimento del treno','Non determinabile allo stato','Altro']),altro('circ'),
+ F('dinamica','Ricostruzione sommaria della dinamica (sequenza dei fatti)','area',10),F('riscontri','Elementi di riscontro e aspetti non ancora chiariti','area',5)]},
+{id:'comunicazioni',t:'Comunicazioni',rep:'comunicazioni',add:'Aggiungi comunicazione',pre:[
+ F('informati','Soggetti informati / contattati','multi',['RFI','Impresa ferroviaria','Sala operativa ferroviaria','Personale responsabile della stazione','FS Security','118 / struttura sanitaria','Datore di lavoro','Altra autorità / ente'])],
+ lab:(x,i)=>'Comunicazione '+(i+1)+(x.ente?' – '+x.ente:''),f:[
+ F('ente','Ente / ufficio contattato'),F('ref','Referente / nominativo'),F('data','Data','date'),F('ora','Ora','time'),F('modo','Modalità','sel',['Telefono','E-mail','PEC','Radio','Di persona','Altro']),
+ F('contenuto','Contenuto essenziale / riscontro ricevuto','area'),F('prot','Numero / protocollo comunicazione'),F('docs','Documentazione trasmessa o richiesta')]},
+{id:'conclusioni',t:'Conclusioni',special:'fine',f:[
+ F('annotazioni','Annotazioni dell\'ufficio / integrazioni successive','area',4),F('da_fare','Attività da completare / documentazione da acquisire','area',4),
+ F('redattore','Operatore redigente'),F('data_red','Data di redazione','date'),F('firma_op','Firma dell\'operatore','firma'),
+ F('visto','Eventuale visto / responsabile'),F('firma_visto','Firma per visto','firma'),
+ F('allegati','Allegati','multi',['Verbali / dichiarazioni','Documentazione sanitaria','Fotografie','Planimetria / schizzo','Altro']),altro('allegati')]},
+{id:'ufficio',t:'Riservato all\'ufficio',hint:'Accertamenti e attività riservate all\'ufficio.',f:[
+ F('acc','Accertamenti','multi',['Acquisizione documentazione','Richiesta / acquisizione video','Verifica impianti e strutture','Richiesta informazioni a RFI','Richiesta informazioni all\'impresa ferroviaria','Altro accertamento']),
+ F('acc_a','Accertamento richiesto a'),F('acc_data','Data richiesta','date'),F('acc_ora','Ora richiesta','time'),F('acc_esito','Esito / riferimento'),F('acc_doc','Documenti acquisiti / allegati'),
+ F('acc_note','Ulteriori rilievi e accertamenti d\'ufficio','area',4),F('all_n','Numero complessivo allegati','num'),F('all_elenco','Elenco sintetico degli allegati','area',5)]},
+{id:'foto',t:'Fascicolo fotografico',special:'foto',f:[
+ F('ff_titolo','Titolo di copertina'),F('ff_sotto','Sottotitolo / riferimento'),F('ff_autore','Fotografie eseguite da'),
+ F('ff_per','Foto per pagina','sel',['1','2','3 con righe per la firma','4','6']),
+ F('ff_righe','Righe per la firma accanto a ogni foto','sel',['1','2'],x=>/^3/.test(x.ff_per||''))]}
+];
+
+/* ---------- stato ---------- */
+let cur=null,curFoto=[],sez=0,saveT=null;
+const nome=p=>((p.cognome||'')+' '+(p.nome||'')).trim();
+function pRuolo(x){const r=x.ruolo||[];return r.length?r.map(s=>s===INF?'Infortunato':s===PF&&isAb(x)?x.mansione:s).join(', '):'Persona'}
+const eInf=ha('ruolo',INF);
+const nuovo=()=>({id:uid(),creato:Date.now(),agg:Date.now(),esp:0,f:{data:oggi(),prov:'Genova',ff_titolo:'Fascicolo fotografico',ff_per:'2',ff_righe:'2'},persone:[{_id:uid(),ruolo:[INF],ferito:'Sì'}],comunicazioni:[],schizzo:{objs:[]}});
+function getP(p){return p.split('.').reduce((o,k)=>o==null?o:o[k],cur)}
+function setP(p,val){const ks=p.split('.');let o=cur;for(let i=0;i<ks.length-1;i++)o=o[ks[i]];o[ks[ks.length-1]]=val}
+function salva(){clearTimeout(saveT);saveT=setTimeout(flush,400)}
+// Salva solo se qualcosa è cambiato: così un rapporto già esportato resta "Esportato" anche dopo averlo riaperto
+let ultimo='';const impronta=v=>JSON.stringify({...v,agg:0,esp:0});
+async function flush(){clearTimeout(saveT);if(!cur)return;const i=impronta(cur);if(i===ultimo)return;ultimo=i;cur.agg=Date.now();await dbPut('verbali',cur)}
+const fotoMod=()=>{cur.fotoMod=(cur.fotoMod||0)+1};
+const esportato=v=>v.esp&&v.esp>=v.agg;
+const stazTxt=f=>f.stazione==='Altra località'?(f.stazione_altra||''):(f.stazione||'');
+function titolo(v){const f=v.f;return [fmtD(f.data),f.ora,stazTxt(f)].filter(Boolean).join(' · ')||'Rapporto senza dati'}
+const piatto=t=>String(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+// Testo su cui lavora la ricerca: tutti i campi scritti, senza firme e disegni
+function indice(v){const o=[];const g=x=>{if(typeof x==='string'){if(!x.startsWith('data:'))o.push(x,/^\d{4}-\d\d-\d\d$/.test(x)?fmtD(x):'')}else if(Array.isArray(x))x.forEach(g);else if(x&&typeof x==='object')Object.values(x).forEach(g)};g(v.f);g(v.persone);g(v.comunicazioni);
+ const t=piatto(o.join(' '));return t+' '+String(v.f.carr_id||'').replace(/\D/g,'')}
+
+/* ---------- home ---------- */
+let filtro='';
+async function home(){cur=null;
+ $('#top').innerHTML=`<div class="hrow"><h1>${NOME}</h1></div>`;
+ const vs=(await dbAll('verbali')).sort((a,b)=>b.agg-a.agg);const daEsp=vs.filter(v=>!esportato(v)).length,esp=vs.length-daEsp;
+ let h=(DB?'':'<div class="warn">Archivio del telefono non disponibile in questa anteprima: i dati restano solo finché la pagina è aperta.</div>')+
+ '<button class="btn blk" data-act="nuovo">+ Nuovo rapporto</button><h2 style="margin-top:16px">Rapporti sul telefono</h2>';
+ if(vs.length)h+=`<input id="cerca" type="search" value="${esc(filtro)}" placeholder="Cerca: cognome, stazione, treno, carrozza, data…" aria-label="Cerca nei rapporti">`;
+ else h+='<p class="hint">Nessun rapporto salvato.</p>';
+ for(const v of vs){const inf=v.persone.filter(eInf).map(nome).filter(Boolean).join(', ');
+  h+=`<div class="card vitem" data-apri="${v.id}" data-ix="${esc(indice(v))}"><h3><span class="t">${esc(titolo(v))}</span><span class="badge ${esportato(v)?'ok':''}">${esportato(v)?'Esportato':'Da esportare'}</span></h3><div class="hint" style="margin:0">${v.demo?'<b>Esempio inventato</b> · ':''}${esc([inf?'Infortunato: '+inf:'Infortunato da indicare',v.f.treno&&!v.f.no_treno?'treno '+v.f.treno:'',v.f.carr_id&&!v.f.no_treno?'carrozza '+v.f.carr_id:''].filter(Boolean).join(' · '))}</div></div>`}
+ h+='<p class="hint" id="nores" hidden>Nessun rapporto corrisponde alla ricerca.</p>';
+ if(!vs.some(v=>v.demo))h+='<button class="btn s blk" data-act="demo">Apri un rapporto di esempio (dati inventati)</button>';
+ h+=`<div class="card" style="margin-top:12px"><h3>Fine servizio</h3>
+ <button class="btn blk" data-act="espTutti" ${daEsp?'':'disabled style="opacity:.5"'}>Esporta file per l'ufficio (${daEsp})</button>
+ <button class="btn d blk" data-act="elimEsp" ${esp?'':'disabled style="opacity:.5"'}>Elimina gli esportati (${esp})</button>
+ <button class="btn s blk" data-act="importa">Importa un file esportato</button>
+ <p class="hint">I file esportati finiscono nella cartella Download: copiali sul server col cavo e poi cancellali anche da lì. Versione ${VERSIONE}</p></div>`;
+ $('#app').innerHTML=h;cercaOra();window.scrollTo(0,0)}
+function cercaOra(){const p=piatto(filtro).split(/\s+/).filter(Boolean);let n=0;const cs=document.querySelectorAll('[data-ix]');
+ cs.forEach(c=>{const ok=p.every(w=>c.dataset.ix.includes(w));c.hidden=!ok;c.style.display=ok?'':'none';if(ok)n++});const z=$('#nores');if(z)z.hidden=!cs.length||n>0}
+
+/* ---------- editor ---------- */
+async function apri(id,nuovoV){cur=nuovoV||(await dbAll('verbali')).find(v=>v.id===id);if(!cur)return home();
+ curFoto=await fotoDi(cur.id);sez=0;skUndo=[];ultimo=nuovoV?'':impronta(cur);if(nuovoV)await flush();history.pushState({e:1},'');editor()}
+function editor(){const s=SEZ[sez];
+ $('#top').innerHTML=`<div class="hrow"><button class="hb" data-act="esci" aria-label="Indietro">←</button><h1>${esc(titolo(cur))}</h1><button class="hb" data-act="menu" aria-label="Menu">⋮</button></div>
+ <div class="tabs">${SEZ.map((x,i)=>`<button class="${i===sez?'on':''}" data-sez="${i}">${i+1}. ${esc(x.t)}</button>`).join('')}</div>`;
+ const on=$('.tabs .on');if(on)on.scrollIntoView({inline:'center',block:'nearest'});
+ let h=`<h2>${sez+1}. ${esc(s.t)}</h2>`;if(s.hint)h+=`<p class="hint">${esc(s.hint)}</p>`;
+ if(s.special==='schizzo')h+=htmlSchizzo();
+ if(s.special==='foto')h+=htmlFoto(s);
+ else{
+  if(s.bozza)h+='<button class="btn s" data-act="bozza">Proponi bozza dai dati inseriti</button><p class="hint">La bozza va poi completata e corretta dall\'operatore.</p>';
+  if(s.pre)h+='<div class="card">'+flds(s.pre,cur.f,'f')+'</div>';
+  if(s.rep){cur[s.rep].forEach((x,i)=>{h+=`<div class="card"><h3><span>${esc(s.lab(x,i))}</span><button class="btn d sm" data-rm="${s.rep}.${i}">Rimuovi</button></h3>${flds(s.f,x,s.rep+'.'+i)}</div>`});
+   h+=s.adds?s.adds.map(([l,r,m])=>`<button class="btn s" data-addr="${esc(r)}" data-man="${esc(m||'')}">${l}</button>`).join(''):`<button class="btn s blk" data-add="${s.rep}">+ ${esc(s.add)}</button>`}
+  else h+='<div class="card">'+flds(s.f,cur.f,'f')+'</div>'}
+ if(s.special==='fine'||s.special==='foto')h+=htmlFine();
+ $('#app').innerHTML=h+`<div class="nav"><button class="btn s" data-act="prev" ${sez?'':'disabled style="opacity:.4"'}>‹ Indietro</button><button class="btn" data-act="next">${sez<SEZ.length-1?'Avanti ›':'Fine'}</button></div>`;
+ if(s.special==='schizzo')initSchizzo();window.scrollTo(0,0)}
+function ridisegna(dy=0){const y=scrollY;editor();scrollTo(0,y+dy)}
+const flds=(fs,obj,base)=>fs.filter(f=>!f.se||f.se(obj)).map(f=>fld(f,base+'.'+f.k)).join('');
+function mancanti(v){const f=v.f,m=[],c=(ok,t)=>ok||m.push(t),inf=v.persone.filter(eInf);
+ c(f.data&&f.ora,'data e ora dell\'intervento (sezione 1)');c(stazTxt(f)&&f.comune,'stazione e comune (sezione 1)');c(f.operatori,'operatori intervenuti (sezione 1)');
+ c(inf.length&&inf.every(nome),'generalità dell\'infortunato (sezione 2)');c(f.punto,'punto preciso dell\'evento (sezione 3)');c(f.no_treno||f.treno,'numero del treno, o "nessun treno coinvolto" (sezione 4)');
+ for(const p of v.persone.filter(isMac))c(p.lic_n&&p.ab_linea,'patente ANSFISA e abilitazione alla linea del macchinista '+nome(p)+' (sezione 2)');
+ for(const p of v.persone.filter(isCap))c(p.cap_n&&p.ab_linea,'abilitazione e abilitazione alla linea del capotreno '+nome(p)+' (sezione 2)');
+ c(f.dinamica,'ricostruzione della dinamica (sezione 8)');c(f.redattore&&f.firma_op,'operatore redigente e firma (sezione 10)');return m}
+function htmlFine(){const m=mancanti(cur);return `<div class="card"><h3>Rapporto finito</h3>${m.length?`<div class="warn">Mancano ancora:<ul class="manca">${m.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
+ <button class="btn blk" data-act="vedi">Guarda il rapporto finito</button><button class="btn blk" data-act="esporta">Esporta file per l'ufficio</button>${window.stampaPdf?'<button class="btn blk" data-act="stampa">Stampa o salva in PDF</button>':''}<button class="btn s blk" data-act="condividi">Condividi (WhatsApp, mail…)</button>
+ <p class="hint">Il file contiene tutte le sezioni, lo schizzo, le firme e, in fondo, il fascicolo fotografico. Si apre con qualsiasi browser e da lì si stampa o si salva in PDF.</p></div>`}
+function htmlStaz(p,v){const l=STAZIONI[cur.f.prov];if(!l)return `<input data-p="${p}" value="${esc(v)}" placeholder="Scrivi la stazione o la località">`;
+ return `<select data-p="${p}"><option value=""></option>${[...l.map(s=>s[0]),'Altra località'].map(o=>`<option ${o===v?'selected':''}>${esc(o)}</option>`).join('')}</select>${v==='Altra località'?`<input style="margin-top:6px" data-p="f.stazione_altra" value="${esc(cur.f.stazione_altra)}" placeholder="Specificare (es. in linea, km …)">`:''}`}
+const MIC=window.SpeechRecognition||window.webkitSpeechRecognition;
+function fld(f,p){const v=getP(p);let inp;
+ switch(f.t){
+ case 'area':inp=`<div class="row"><textarea data-p="${p}" rows="${f.o||3}">${esc(v)}</textarea>${MIC?`<button class="btn s sm" data-mic="${p}" title="Detta">🎤</button>`:''}</div>`;break;
+ case 'sel':inp=`<select data-p="${p}"><option value=""></option>${f.o.map(o=>`<option ${o===v?'selected':''}>${esc(o)}</option>`).join('')}</select>`;break;
+ case 'nota':return `<p class="hint" style="background:#fff3cd;color:#5c4400;padding:8px;border-radius:6px">${esc(f.l)}</p>`;
+ case 'chk':return `<label class="chk"><input type="checkbox" data-p="${p}" ${v?'checked':''}> ${esc(f.l)}</label>`;
+ case 'multi':return `<fieldset data-mf="${p}"><legend>${esc(f.l)}</legend>${f.o.map(o=>`<label class="chk"><input type="checkbox" data-m="${p}" value="${esc(o)}" ${(v||[]).includes(o)?'checked':''}> ${esc(o)}</label>`).join('')}</fieldset>`;
+ case 'staz':inp=htmlStaz(p,v);break;
+ case 'firma':inp=`<div class="firma">${v?`<img src="${v}" alt="firma">`:''}<button class="btn s sm" data-firma="${p}">${v?'Rifai la firma':'Tocca per firmare'}</button>${v?`<button class="btn d sm" data-nofirma="${p}">Cancella</button>`:''}</div>`;break;
+ case 'gps':inp=`<div class="row"><input data-p="${p}" value="${esc(v)}" placeholder="lat, lon"><button class="btn s sm" data-gps="${p}">📍 Rileva</button></div>`;break;
+ case 'time':inp=`<div class="row"><input type="time" data-p="${p}" value="${esc(v)}"><button class="btn s sm" data-now="${p}">Ora</button></div>`;break;
+ case 'date':inp=`<div class="row"><input type="date" data-p="${p}" value="${esc(v)}"><button class="btn s sm" data-today="${p}">Oggi</button></div>`;break;
+ case 'num':inp=`<input type="text" inputmode="decimal" data-p="${p}" value="${esc(v)}">`;break;
+ default:inp=`<input data-p="${p}" value="${esc(v)}" ${/carr_id/.test(f.k)?'autocapitalize="characters"':''}>`}
+ return `<div class="fl"><span>${esc(f.l)}</span>${inp}</div>`}
+
+/* ---------- eventi ---------- */
+document.addEventListener('input',e=>{const el=e.target;
+ if(el.id==='cerca'){filtro=el.value;return cercaOra()}
+ if(!cur)return;
+ if(el.dataset.p){setP(el.dataset.p,el.type==='checkbox'?el.checked:el.value);salva()}
+ else if(el.dataset.m){const p=el.dataset.m;setP(p,[...document.querySelectorAll(`[data-m="${p}"]:checked`)].map(x=>x.value));salva()}
+ else if(el.dataset.fc){const f=curFoto.find(x=>x.id===el.dataset.fc);if(f){f.did=el.value;dbPut('foto',f);fotoMod();salva()}}});
+document.addEventListener('change',e=>{const el=e.target;if(!cur||!(el.tagName==='SELECT'||el.type==='checkbox')||!(el.dataset.p||el.dataset.m))return;
+ const f=cur.f;if(el.dataset.p==='f.prov'){f.stazione='';f.stazione_altra='';f.comune=''}
+ if(el.dataset.p==='f.stazione'){const s=(STAZIONI[f.prov]||[]).find(s=>s[0]===f.stazione);f.comune=s?s[1]:''}
+ flush();ridisegna()});
+document.addEventListener('click',async e=>{const b=e.target.closest('button,[data-apri]');if(!b)return;const d=b.dataset;
+ if(d.apri)return apri(d.apri);
+ if(d.sez){await flush();sez=+d.sez;return editor()}
+ if(d.addr){cur.persone.push({_id:uid(),ruolo:[d.addr],...(d.addr===INF?{ferito:'Sì'}:{}),...(d.man?{mansione:d.man}:{})});await flush();ridisegna();const c=document.querySelectorAll('#app .card');c[c.length-1].scrollIntoView();scrollBy(0,-110);return}
+ if(d.add){cur[d.add].push({_id:uid()});await flush();return ridisegna(300)}
+ if(d.rm){const [k,i]=d.rm.split('.');if(!await ask('Rimuovere questa scheda?'))return;cur[k].splice(+i,1);await flush();return ridisegna()}
+ if(d.now){setP(d.now,adesso());salva();b.previousElementSibling.value=adesso();return}
+ if(d.today){setP(d.today,oggi());salva();b.previousElementSibling.value=oggi();return}
+ if(d.gps)return gps(d.gps,b);
+ if(d.firma)return firma(d.firma);
+ if(d.nofirma){if(!await ask('Cancellare la firma?'))return;setP(d.nofirma,'');await flush();return ridisegna()}
+ if(d.mic)return detta(d.mic,b);
+ if(d.delfoto){if(!await ask('Eliminare questa foto?'))return;await dbDel('foto',d.delfoto);curFoto=curFoto.filter(f=>f.id!==d.delfoto);fotoMod();await flush();return ridisegna()}
+ if(d.sufoto||d.giufoto){const i=curFoto.findIndex(f=>f.id===(d.sufoto||d.giufoto)),j=i+(d.sufoto?-1:1);if(!curFoto[j])return;
+  [curFoto[i].n,curFoto[j].n]=[curFoto[j].n,curFoto[i].n];await dbPut('foto',curFoto[i]);await dbPut('foto',curFoto[j]);curFoto.sort((a,b)=>a.n-b.n);fotoMod();await flush();return ridisegna()}
+ if(d.tool!==undefined)return skTool(d.tool);
+ if(d.sk)return skAct(d.sk);
+ if(d.close)return chiudiModal();
+ switch(d.act){
+ case 'nuovo':return apri(null,nuovo());
+ case 'demo':return demo();
+ case 'esci':history.back();return;
+ case 'prev':await flush();sez--;return editor();
+ case 'next':await flush();if(sez<SEZ.length-1){sez++;return editor()}history.back();return;
+ case 'menu':return menu();
+ case 'vedi':await flush();chiudiModal();return vedi();
+ case 'soloff':await flush();return vedi(true);
+ case 'chiudiVista':return chiudiVista();
+ case 'esporta':await flush();try{await esporta(cur);toast('File salvato')}catch(x){toast(x.message||'File non salvato')}return ridisegna();
+ case 'stampa':await flush();return window.stampaPdf(cur);
+ case 'condividi':await flush();return condividi(cur);
+ case 'elimina':return eliminaCur();
+ case 'bozza':return bozza();
+ case 'cam':return $('#fCam').click();
+ case 'gal':return $('#fGal').click();
+ case 'espTutti':return espTutti();
+ case 'elimEsp':return elimEsp();
+ case 'importa':return $('#fImp').click();
+ }});
+window.addEventListener('popstate',async()=>{if(cur){chiudiModal();chiudiVista();await flush();home()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)flush()});
+
+function menu(){modal(`<h3 style="margin-top:0">${esc(titolo(cur))}</h3>
+ <button class="btn blk" data-act="vedi">Guarda il rapporto finito</button>
+ <button class="btn blk" data-act="esporta">Esporta file per l'ufficio</button>
+ <button class="btn s blk" data-act="condividi">Condividi</button>
+ <button class="btn d blk" data-act="elimina">Elimina questo rapporto</button>
+ <button class="btn s blk" data-close="1">Chiudi</button>`)}
+function modal(h){$('#modal').innerHTML=`<div class="bg"><div class="box">${h}</div></div>`;$('#modal .bg').onclick=e=>{if(e.target.classList.contains('bg'))chiudiModal()}}
+function ask(msg,ok='Conferma'){return new Promise(r=>{modal(`<p style="font-size:17px;margin-top:4px">${esc(msg)}</p><button class="btn" id="aOk">${esc(ok)}</button><button class="btn s" id="aNo">Annulla</button>`);
+ $('#aOk').onclick=()=>{chiudiModal();r(true)};$('#aNo').onclick=()=>{chiudiModal();r(false)}})}
+function askText(msg){return new Promise(r=>{modal(`<p style="margin-top:4px">${esc(msg)}</p><input id="aTx"><button class="btn" id="aOk" style="margin-top:8px">Inserisci</button><button class="btn s" id="aNo">Annulla</button>`);
+ const i=$('#aTx');setTimeout(()=>i.focus(),50);$('#aOk').onclick=()=>{chiudiModal();r(i.value.trim())};$('#aNo').onclick=()=>{chiudiModal();r('')}})}
+function chiudiModal(){$('#modal').innerHTML=''}
+async function eliminaCur(){if(!await ask(cur.demo?'Eliminare il rapporto di esempio?':esportato(cur)?'Eliminare il rapporto dal telefono?':'ATTENZIONE: questo rapporto NON è stato esportato. Eliminarlo comunque?'))return;
+ clearTimeout(saveT);for(const f of curFoto)await dbDel('foto',f.id);await dbDel('verbali',cur.id);cur=null;history.back();home()}
+function gps(p,b){if(!navigator.geolocation)return toast('GPS non disponibile');b.textContent='…';
+ navigator.geolocation.getCurrentPosition(pos=>{const c=pos.coords;const v=c.latitude.toFixed(6)+', '+c.longitude.toFixed(6)+' (±'+Math.round(c.accuracy)+' m)';setP(p,v);salva();b.previousElementSibling.value=v;b.textContent='📍 Rileva'},
+ err=>{toast('Posizione non disponibile: '+err.message);b.textContent='📍 Rileva'},{enableHighAccuracy:true,timeout:20000})}
+
+let rec=null;
+function detta(p,b){if(rec){rec.stop();return}const ta=b.previousElementSibling;rec=new MIC();rec.lang='it-IT';rec.continuous=true;rec.interimResults=false;
+ rec.onresult=e=>{for(let i=e.resultIndex;i<e.results.length;i++)if(e.results[i].isFinal){const t=e.results[i][0].transcript.trim();ta.value=(ta.value?ta.value.replace(/\s*$/,' '):'')+t;setP(p,ta.value);salva()}};
+ rec.onend=()=>{rec=null;b.textContent='🎤';b.classList.add('s');b.classList.remove('d')};
+ rec.onerror=e=>toast(e.error==='network'?'La dettatura richiede la rete: usa il microfono della tastiera':'Dettatura non disponibile');
+ try{rec.start();b.textContent='■';b.classList.remove('s');b.classList.add('d')}catch(e){rec=null}}
+
+
+/* ---------- firma ---------- */
+function firma(p){modal(`<h3 style="margin-top:0">Firma</h3><canvas class="fc" id="fc"></canvas><p class="hint">Firmare col dito nel riquadro.</p>
+ <button class="btn" id="fOk">Conferma</button><button class="btn s" id="fCl">Pulisci</button><button class="btn s" data-close="1">Annulla</button>`);
+ const c=$('#fc'),r=c.getBoundingClientRect(),k=2;c.width=r.width*k;c.height=r.height*k;const x=c.getContext('2d');x.lineWidth=2.5*k;x.lineCap=x.lineJoin='round';x.strokeStyle='#0a1f5c';
+ let dn=false,vuota=true;const pt=e=>{const r=c.getBoundingClientRect();return [(e.clientX-r.left)*k,(e.clientY-r.top)*k]};
+ c.onpointerdown=e=>{dn=true;c.setPointerCapture(e.pointerId);x.beginPath();x.moveTo(...pt(e))};
+ c.onpointermove=e=>{if(!dn)return;x.lineTo(...pt(e));x.stroke();vuota=false};
+ c.onpointerup=()=>dn=false;
+ $('#fCl').onclick=()=>{x.clearRect(0,0,c.width,c.height);vuota=true};
+ $('#fOk').onclick=async()=>{if(vuota)return toast('Firma vuota');const o=document.createElement('canvas');o.width=c.width/2;o.height=c.height/2;const ox=o.getContext('2d');ox.fillStyle='#fff';ox.fillRect(0,0,o.width,o.height);ox.drawImage(c,0,0,o.width,o.height);
+  setP(p,o.toDataURL('image/jpeg',0.8));await flush();chiudiModal();const y=scrollY;editor();scrollTo(0,y)}}
+
+/* ---------- fascicolo fotografico ---------- */
+function htmlFoto(s){let h=`<div class="card"><h3>Copertina e impaginazione</h3>${flds(s.f,cur.f,'f')}</div>
+ <div class="card"><h3>Fotografie (${curFoto.length})</h3><button class="btn" data-act="cam">📷 Scatta foto</button><button class="btn s" data-act="gal">Dalla galleria</button>${curFoto.length?'<button class="btn s" data-act="soloff">Guarda solo il fascicolo</button>':''}<p class="hint">Dal generale al particolare: area, punto dell'infortunio, treno e carrozza, dettagli. Le foto si numerano da sole.</p></div>`;
+ if(!curFoto.length)h+='<p class="hint">Nessuna foto.</p>';
+ curFoto.forEach((f,i)=>{h+=`<div class="card foto"><h3><span>Foto n. ${i+1}</span><span class="hint" style="margin:0">${new Date(f.ora).toLocaleString('it-IT',{dateStyle:'short',timeStyle:'short'})}</span></h3><img src="${f.data}" alt="Foto ${i+1}" loading="lazy">
+ <textarea rows="2" data-fc="${f.id}" placeholder="Commento sotto la foto">${esc(f.did)}</textarea><div class="mv"><button class="btn s sm" data-sufoto="${f.id}" ${i?'':'disabled style="opacity:.4"'}>↑ Prima</button><button class="btn s sm" data-giufoto="${f.id}" ${i<curFoto.length-1?'':'disabled style="opacity:.4"'}>↓ Dopo</button><button class="btn d sm" data-delfoto="${f.id}">Elimina</button></div></div>`});return h}
+function caricaImg(file){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),i=new Image();i.onload=()=>{URL.revokeObjectURL(u);res(i)};i.onerror=rej;i.src=u})}
+async function aggiungiFoto(files){if(!cur)return;let n=curFoto.reduce((m,f)=>Math.max(m,f.n),0);
+ for(const file of files){try{const img=await caricaImg(file);const M=1600,k=Math.min(1,M/Math.max(img.naturalWidth,img.naturalHeight));
+  const c=document.createElement('canvas');c.width=Math.round(img.naturalWidth*k);c.height=Math.round(img.naturalHeight*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+  const f={id:uid(),vid:cur.id,n:++n,data:c.toDataURL('image/jpeg',0.82),did:'',ora:new Date(file.lastModified||Date.now()).toISOString()};await dbPut('foto',f);curFoto.push(f);fotoMod()}catch(e){toast('Foto non leggibile')}}
+ await flush();if(SEZ[sez].special==='foto'){editor();scrollTo(0,document.body.scrollHeight)}}
+$('#fCam').onchange=e=>{aggiungiFoto([...e.target.files]);e.target.value=''};
+$('#fGal').onchange=e=>{aggiungiFoto([...e.target.files]);e.target.value=''};
+
+/* ---------- schizzo planimetrico ---------- */
+const SW=1200,SH=900;let skT='mano',skSel=-1,skUndo=[],skDrag=null,skCol='#111111';
+function htmlSchizzo(){return `<div class="sk-tools"><span class="hint" style="margin:6px 4px 0 0">Parti da:</span><button data-sk="banch">Marciapiede e binari</button><button data-sk="int">Interno carrozza</button><button data-sk="scale">Scale</button><button data-sk="bin">Solo binari</button></div>
+ <div class="sk-tools">${[['mano','✏️ Mano'],['linea','／ Linea'],['tratt','┅ Tratteggio'],['freccia','➜ Freccia'],['veicolo','🚆 Carrozza'],['pedone','🚶 Persona'],['urto','✖ Punto evento'],['testo','T Testo'],['sposta','✋ Sposta'],['gomma','⌫ Gomma']].map(([k,l])=>`<button data-tool="${k}" class="${skT===k?'on':''}">${l}</button>`).join('')}</div>
+ <div class="sk-tools"><select id="skKind" aria-label="Tipo di veicolo"><option value="carr">Carrozza</option><option value="loco">Locomotiva</option><option value="carrello">Carrello / mezzo</option></select>
+ <select id="skLab" aria-label="Numero carrozza">${Array.from({length:14},(_,i)=>`<option>${i+1}</option>`).join('')}</select>
+ <select id="skPer" aria-label="Sigla persona"><option value="I">I infortunato</option><option value="T1">T1 testimone</option><option value="T2">T2 testimone</option><option value="P">P personale</option></select>
+ <select id="skCol" aria-label="Colore"><option value="#111111">Nero</option><option value="#c62828">Rosso</option><option value="#1565c0">Blu</option><option value="#2e7d32">Verde</option><option value="#ef6c00">Arancio</option></select>
+ <button data-sk="rotS">⟲ 15°</button><button data-sk="rotD">⟳ 15°</button><button data-sk="undo">↶ Annulla</button><button data-sk="pulisci">Pulisci tutto</button></div>
+ <canvas class="sk" id="sk" width="${SW}" height="${SH}"></canvas>
+ <p class="hint">Scegli uno strumento e tocca il foglio. Con "Sposta" trascini carrozze, persone e testi, poi li ruoti con ⟲ ⟳. Lo schizzo non è in scala.</p>`}
+function skObjs(){return cur.schizzo.objs}
+function skTool(t){skT=t;skSel=-1;document.querySelectorAll('[data-tool]').forEach(b=>b.classList.toggle('on',b.dataset.tool===t));skDraw()}
+function skPush(){skUndo.push(JSON.stringify(skObjs()));if(skUndo.length>60)skUndo.shift()}
+function skSave(){cur.schizzo.objs=skObjs();salva();skDraw()}
+async function skAct(a){const o=skObjs();
+ if(a==='undo'){if(!skUndo.length)return;cur.schizzo.objs=JSON.parse(skUndo.pop());skSel=-1;return skSave()}
+ if(a==='rotS'||a==='rotD'){const s=o[skSel];if(!s||s.r===undefined)return toast('Prima seleziona un elemento con "Sposta"');skPush();s.r=(s.r+(a==='rotS'?-15:15)+360)%360;return skSave()}
+ if(a==='pulisci'){if(!await ask('Cancellare tutto lo schizzo?'))return;skPush();cur.schizzo.objs=[];return skSave()}
+ skPush();const L=(ax,ay,bx,by,dash)=>o.push({t:'linea',a:[ax,ay],b:[bx,by],c:'#555555',dash:!!dash,w:4});
+ const G='#555555',T=(x,y,s,c=G)=>o.push({t:'testo',x,y,r:0,s,c}),Q=(x,y,w,h)=>{L(x,y,x+w,y);L(x+w,y,x+w,y+h);L(x+w,y+h,x,y+h);L(x,y+h,x,y)};
+ if(a==='banch'){L(0,120,SW,120);L(0,175,SW,175);T(20,60,'Binario');L(0,250,SW,250);L(0,285,SW,285,1);T(20,430,'Marciapiede');T(20,325,'linea gialla');L(0,620,SW,620);L(0,695,SW,695);L(0,750,SW,750);T(20,810,'Binario')}
+ if(a==='bin'){for(const y of[180,235,420,475,660,715])L(0,y,SW,y);T(20,130,'Binario');T(20,370,'Binario');T(20,610,'Binario')}
+ if(a==='int'){Q(40,250,1120,400);for(const x of[230,970])L(x,250,x,400),L(x,500,x,650);T(70,450,'Vest.');T(1000,450,'Vest.');for(const y of[250,650]){L(90,y,180,y,1);L(1020,y,1110,y,1)}for(let x=280;x<900;x+=170){Q(x,262,110,110);Q(x,528,110,110)}T(500,450,'Corridoio')}
+ if(a==='scale'){Q(350,100,500,700);for(let y=170;y<800;y+=70)L(350,y,850,y);T(500,60,'Sommità');T(530,850,'Base')}
+ skSave()}
+const VD={carr:[430,100],loco:[330,100],carrello:[110,60]};
+function drawObjs(x,objs,sel){
+ x.lineCap=x.lineJoin='round';
+ objs.forEach((o,i)=>{x.save();x.strokeStyle=x.fillStyle=o.c||'#111';x.lineWidth=o.w||4;x.setLineDash(o.dash?[24,18]:[]);
+ if(o.t==='mano'){x.beginPath();o.pts.forEach((p,j)=>j?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.stroke()}
+ else if(o.t==='linea'||o.t==='freccia'){x.beginPath();x.moveTo(...o.a);x.lineTo(...o.b);x.stroke();
+  if(o.t==='freccia'){const an=Math.atan2(o.b[1]-o.a[1],o.b[0]-o.a[0]);x.setLineDash([]);x.beginPath();x.moveTo(...o.b);x.lineTo(o.b[0]-26*Math.cos(an-0.45),o.b[1]-26*Math.sin(an-0.45));x.lineTo(o.b[0]-26*Math.cos(an+0.45),o.b[1]-26*Math.sin(an+0.45));x.closePath();x.fill()}}
+ else if(o.t==='cerchio'){x.beginPath();x.arc(o.x,o.y,o.rr,0,7);x.stroke()}
+ else if(o.t==='arco'){x.beginPath();x.arc(o.x,o.y,o.rr,-Math.PI/2,0);x.stroke()}
+ else if(o.t==='veicolo'){const [w,h]=VD[o.k]||VD.carr;x.translate(o.x,o.y);x.rotate(o.r*Math.PI/180);x.lineWidth=3;
+  x.fillStyle='#ffffff';x.beginPath();x.roundRect?x.roundRect(-w/2,-h/2,w,h,8):x.rect(-w/2,-h/2,w,h);x.fill();x.stroke();
+  x.fillStyle=o.c;x.beginPath();x.moveTo(w/2-4,0);x.lineTo(w/2-26,-h/2+8);x.lineTo(w/2-26,h/2-8);x.closePath();x.fill();
+  x.rotate(-o.r*Math.PI/180);x.font='bold 40px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillStyle=o.c;x.fillText(o.lab,0,1)}
+ else if(o.t==='pedone'){x.translate(o.x,o.y);x.lineWidth=3;x.fillStyle='#fff';x.beginPath();x.arc(0,0,28,0,7);x.fill();x.stroke();x.fillStyle=o.c;x.font='bold 30px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(o.lab||'P',0,1);
+  x.rotate(o.r*Math.PI/180);x.beginPath();x.moveTo(42,0);x.lineTo(31,-9);x.lineTo(31,9);x.closePath();x.fill()}
+ else if(o.t==='urto'){x.translate(o.x,o.y);x.lineWidth=6;x.strokeStyle='#c62828';x.beginPath();x.moveTo(-18,-18);x.lineTo(18,18);x.moveTo(18,-18);x.lineTo(-18,18);x.stroke()}
+ else if(o.t==='testo'){x.translate(o.x,o.y);x.rotate((o.r||0)*Math.PI/180);x.font='36px sans-serif';x.textBaseline='middle';x.fillText(o.s,0,0)}
+ x.restore();
+ if(i===sel&&o.x!==undefined){x.save();x.strokeStyle='#1565c0';x.lineWidth=2;x.setLineDash([8,6]);x.beginPath();x.arc(o.x,o.y,o.t==='veicolo'?(VD[o.k]||VD.carr)[0]/2+14:40,0,7);x.stroke();x.restore()}})}
+function drawGrid(x){x.fillStyle='#fff';x.fillRect(0,0,SW,SH);x.strokeStyle='#eef1f5';x.lineWidth=1;for(let i=0;i<=SW;i+=50){x.beginPath();x.moveTo(i,0);x.lineTo(i,SH);x.stroke()}for(let j=0;j<=SH;j+=50){x.beginPath();x.moveTo(0,j);x.lineTo(SW,j);x.stroke()}}
+function skDraw(tmp){const c=$('#sk');if(!c)return;const x=c.getContext('2d');drawGrid(x);drawObjs(x,tmp?skObjs().concat([tmp]):skObjs(),skSel)}
+function skPng(v){const objs=(v.schizzo&&v.schizzo.objs)||[];if(!objs.length)return '';const c=document.createElement('canvas');c.width=SW;c.height=SH;const x=c.getContext('2d');drawGrid(x);drawObjs(x,objs,-1);
+ x.fillStyle='#555';x.font='22px sans-serif';x.fillText('Schizzo planimetrico non in scala',16,SH-16);return c.toDataURL('image/png')}
+function dSeg(p,a,b){const dx=b[0]-a[0],dy=b[1]-a[1],l=dx*dx+dy*dy;let t=l?((p[0]-a[0])*dx+(p[1]-a[1])*dy)/l:0;t=Math.max(0,Math.min(1,t));return Math.hypot(p[0]-a[0]-t*dx,p[1]-a[1]-t*dy)}
+function hit(p,soloPunti){const o=skObjs();for(let i=o.length-1;i>=0;i--){const s=o[i];
+ if(s.x!==undefined&&s.t!=='cerchio'&&s.t!=='arco'){if(Math.hypot(p[0]-s.x,p[1]-s.y)<(s.t==='veicolo'?(VD[s.k]||VD.carr)[0]/2+10:s.t==='testo'?60:34))return i}
+ else if(!soloPunti){if((s.t==='linea'||s.t==='freccia')&&dSeg(p,s.a,s.b)<18)return i;
+  if(s.t==='mano'&&s.pts.some((q,j)=>j&&dSeg(p,s.pts[j-1],q)<18))return i;
+  if((s.t==='cerchio'||s.t==='arco')&&Math.abs(Math.hypot(p[0]-s.x,p[1]-s.y)-s.rr)<18)return i}}return -1}
+function initSchizzo(){const c=$('#sk');$('#skCol').value=skCol;$('#skCol').onchange=e=>skCol=e.target.value;
+ 
+ const pt=e=>{const r=c.getBoundingClientRect();return [(e.clientX-r.left)*SW/r.width,(e.clientY-r.top)*SH/r.height]};
+ c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);const p=pt(e),o=skObjs();
+  if(skT==='mano'){skPush();skDrag={t:'mano',pts:[p],c:skCol,w:4}}
+  else if(['linea','tratt','freccia'].includes(skT)){skPush();skDrag={t:skT==='freccia'?'freccia':'linea',dash:skT==='tratt',a:p,b:p,c:skCol,w:4}}
+  else if(skT==='veicolo'){skPush();o.push({t:'veicolo',x:p[0],y:p[1],r:0,lab:$('#skLab').value,k:$('#skKind').value,c:skCol});skSel=o.length-1;skSave();
+   const s=$('#skLab');if(s.selectedIndex<s.options.length-1)s.selectedIndex++}
+  else if(skT==='pedone'){skPush();o.push({t:'pedone',x:p[0],y:p[1],r:0,lab:$('#skPer').value,c:skCol});skSel=o.length-1;skSave()}
+  else if(skT==='urto'){skPush();o.push({t:'urto',x:p[0],y:p[1]});skSave()}
+  else if(skT==='testo'){askText('Testo da inserire nello schizzo (es. "binario 3", "gradino", "m 2,40")').then(s=>{if(s){skPush();o.push({t:'testo',x:p[0],y:p[1],r:0,s,c:skCol});skSave()}})}
+  else if(skT==='gomma'){const i=hit(p);if(i>=0){skPush();o.splice(i,1);skSel=-1;skSave()}}
+  else if(skT==='sposta'){const i=hit(p,true);skSel=i;if(i>=0){skPush();skDrag={mv:i,dx:p[0]-o[i].x,dy:p[1]-o[i].y}}skDraw()}};
+ c.onpointermove=e=>{if(!skDrag)return;const p=pt(e);
+  if(skDrag.mv!==undefined){const s=skObjs()[skDrag.mv];s.x=p[0]-skDrag.dx;s.y=p[1]-skDrag.dy;skDraw()}
+  else if(skDrag.t==='mano'){skDrag.pts.push(p);skDraw(skDrag)}else{skDrag.b=p;skDraw(skDrag)}};
+ c.onpointerup=()=>{if(!skDrag)return;const d=skDrag;skDrag=null;
+  if(d.mv!==undefined)return skSave();
+  if(d.t==='mano'&&d.pts.length>1)skObjs().push(d);else if(d.a&&Math.hypot(d.b[0]-d.a[0],d.b[1]-d.a[1])>8)skObjs().push(d);else skUndo.pop();skSave()};
+ skDraw()}
+
+/* ---------- bozza della dinamica ---------- */
+async function bozza(){const f=cur.f,L=[],m=x=>(x||[]).filter(s=>s!=='Altro').join(', ').toLowerCase();
+ L.push(`In data ${fmtD(f.data)||'…'} alle ore ${f.ora||'…'}, presso ${stazTxt(f)?'la stazione / località di '+stazTxt(f):'…'}${f.comune?' (comune di '+f.comune+')':''}${f.binario?', binario '+f.binario:''}, questa pattuglia interveniva per un infortunio${m(f.contesto)?' avvenuto: '+m(f.contesto):''}.`);
+ if(f.punto)L.push('Punto preciso dell\'evento: '+f.punto+'.');
+ if(f.treno&&!f.no_treno)L.push(`Era interessato il treno ${f.treno}${f.impresa?' ('+f.impresa+')':''}${f.treno_da||f.treno_a?', da '+(f.treno_da||'…')+' a '+(f.treno_a||'…'):''}${f.carr_n?', carrozza n. '+f.carr_n:''}${f.carr_id?', matricola '+f.carr_id:''}.`);
+ cur.persone.filter(eInf).forEach(p=>L.push(`Persona infortunata: ${nome(p)||'…'}${p.ambulanza==='Sì'?', soccorsa da ambulanza'+(p.assistenza?' ('+p.assistenza+')':''):''}${p.ps?', trasportata presso '+p.ps:''}.`));
+ const c=[m(f.piano)&&'piano di calpestio: '+m(f.piano),m(f.luce)&&'illuminazione: '+m(f.luce),m(f.meteo)&&'condizioni climatiche: '+m(f.meteo)].filter(Boolean);if(c.length)L.push('Condizioni rilevate – '+c.join('; ')+'.');
+ L.push('','CONSTATATO dagli operatori: '+(f.constatato||'…'),'RIFERITO dalle persone sentite: …','DESUNTO dagli elementi raccolti: …');
+ const t=L.join('\n'),ta=document.querySelector('[data-p="f.dinamica"]');
+ if(f.dinamica&&!await ask('Il campo contiene già del testo. Aggiungere la bozza in fondo?'))return;
+ f.dinamica=(f.dinamica?f.dinamica+'\n\n':'')+t;ta.value=f.dinamica;salva();ta.focus()}
+
+/* ---------- rapporto finito ---------- */
+function valTxt(f,val,o){if(val==null||val===''||val===false||(Array.isArray(val)&&!val.length))return null;
+ if(f.t==='multi')return val.map(x=>x==='Altro'&&o[f.k+'_altro']?'Altro ('+o[f.k+'_altro']+')':x).join(', ');
+ return f.t==='date'?fmtD(val):f.t==='staz'?(stazTxt(o)||null):String(val)}
+// Recapiti: nel rapporto compaiono anche se vuoti
+const SEMPRE=['telefono','email'];
+function blocchi(v,fotos){const out=[];
+ SEZ.forEach((s,i)=>{if(s.special==='foto')return;const B={t:(i+1)+'. '+s.t,righe:[],items:[],img:null,firme:[]};
+  const righe=(fl,o,arr,fir)=>fl.forEach(f=>{if(f.t==='nota'||/_altro$/.test(f.k)||(f.se&&!f.se(o)))return;const t=valTxt(f,o[f.k],o)??(SEMPRE.includes(f.k)?'Non indicato':null);if(t==null)return;if(f.t==='firma')fir.push({l:f.l,src:o[f.k]});else arr.push([f.l,f.t==='chk'?'Sì':t])});
+  if(s.special==='schizzo')B.img=skPng(v);
+  if(s.pre)righe(s.pre,v.f,B.righe,B.firme);
+  if(s.rep)v[s.rep].forEach((x,j)=>{const it={t:s.lab(x,j),righe:[],firme:[]};righe(s.f.filter(f=>f.k!=='ruolo'),x,it.righe,it.firme);if(it.righe.some(q=>q[1]!=='Non indicato'))B.items.push(it)});
+  else righe(s.f,v.f,B.righe,B.firme);
+  if(s.id==='rilievi'&&fotos.length)B.righe.push(['Numero complessivo fotografie',String(fotos.length)]);
+  if(B.righe.length||B.items.length||B.img||B.firme.length)out.push(B)});return out}
+const CSSR=`.rap{font:14px/1.45 Arial,sans-serif;color:#111;background:#fff;max-width:900px;margin:0 auto;padding:18px 14px}.rap h1{font-size:20px;margin:0 0 2px}.rap h2{font-size:16px;background:#0f5552;color:#fff;padding:5px 8px;margin:22px 0 8px;break-after:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}.rap h3{font-size:14px;border-bottom:1px solid #999;margin:14px 0 6px;break-after:avoid}
+.rap table{border-collapse:collapse;width:100%}.rap th,.rap td{border:1px solid #ccc;padding:4px 6px;text-align:left;vertical-align:top;overflow-wrap:anywhere}.rap th{width:38%;background:#f1f5f5;font-weight:600}.rap tr{break-inside:avoid}.rap img.sk{width:100%;border:1px solid #ccc;margin-top:8px}.fi{margin:8px 0;break-inside:avoid}.fi img{height:80px;max-width:100%;border-bottom:1px solid #333}.meta{color:#555;font-size:12px}.demo{background:#fff3cd;padding:6px 8px;margin:8px 0;font-weight:bold}
+.cope{break-before:page;text-align:center;padding:90px 10px;border:2px solid #0f5552;margin-top:28px}.cope h1{font-size:28px;margin-bottom:12px}.cope p{margin:6px 0;font-size:16px}
+.pg{break-before:page;margin-top:22px;display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}.p4,.p6{grid-template-columns:repeat(2,minmax(0,1fr))}.pg figure{margin:0;break-inside:avoid;text-align:center}.pg img{max-width:100%;border:1px solid #bbb;object-fit:contain}.pg figcaption{font-size:13px;margin-top:3px;overflow-wrap:anywhere}
+.p1 img{max-height:215mm}.p2 img{max-height:100mm}.p3 img{max-height:66mm}.p4 img{max-height:98mm}.p6 img{max-height:62mm}
+.con{display:grid;grid-template-columns:minmax(0,34%) minmax(0,1fr);gap:14px;align-items:center;break-inside:avoid}.con .rg{border-bottom:1px solid #333;height:44px;font-size:11px;color:#555;display:flex;align-items:flex-start}.con figure{text-align:right}
+.stampa{position:sticky;top:0;background:#fff;padding:8px 0}.stampa button{font:600 16px Arial;padding:10px 16px;background:#0f5552;color:#fff;border:0;border-radius:8px}@media print{.stampa{display:none}.rap{padding:0;max-width:none}.pg{margin-top:0}}@page{size:A4;margin:14mm 14mm 16mm;@bottom-center{content:"Pagina " counter(page) " di " counter(pages);font:9pt Arial}}.sch{break-inside:avoid}`;
+function htmlFascicolo(v,fotos){if(!fotos.length)return '';const f=v.f,per=parseInt(f.ff_per)||2,rg=parseInt(f.ff_righe)||2;
+ let h=`<div class="cope"><h1>${esc(f.ff_titolo||'Fascicolo fotografico')}</h1>${f.ff_sotto?`<p>${esc(f.ff_sotto)}</p>`:''}<p>Infortunio in ambito ferroviario</p><p><b>${esc([stazTxt(f),f.comune&&f.comune!==stazTxt(f)?f.comune:''].filter(Boolean).join(' – '))}</b></p><p>${esc([fmtD(f.data),f.ora&&'ore '+f.ora].filter(Boolean).join(', '))}</p>${f.protocollo?`<p>Protocollo ${esc(f.protocollo)}</p>`:''}${f.ff_autore?`<p>Fotografie eseguite da: ${esc(f.ff_autore)}</p>`:''}<p>${fotos.length} fotografie</p></div>`;
+ for(let i=0;i<fotos.length;i+=per)h+=`<div class="pg p${per}">${fotos.slice(i,i+per).map((x,j)=>{const g=`<figure><img src="${x.data}" alt=""><figcaption><b>Foto n. ${i+j+1}</b>${x.did?' – '+esc(x.did):''}</figcaption></figure>`;
+  return per===3?`<div class="con"><div>${Array.from({length:rg},()=>'<div class="rg">Firma</div>').join('')}</div>${g}</div>`:g}).join('')}</div>`;return h}
+function corpo(v,fotos,soloFF){const demo=v.demo?'<div class="demo">ESEMPIO CON DATI INVENTATI</div>':'';if(soloFF)return `<div class="rap">${demo}${htmlFascicolo(v,fotos)}</div>`;
+ const tr=r=>`<tr><th>${esc(r[0])}</th><td>${esc(r[1]).replace(/\n/g,'<br>')}</td></tr>`,tab=r=>r.length?`<table>${r.map(tr).join('')}</table>`:'',fir=a=>a.map(f=>`<div class="fi"><div>${esc(f.l)}</div><img src="${esc(f.src)}" alt=""></div>`).join('');
+ let b='';for(const B of blocchi(v,fotos)){b+=`<div class="${B.firme.length||B.t.includes('Riservato')?'sch':''}"><h2>${esc(B.t)}</h2>${B.img?`<img class="sk" src="${B.img}" alt="Schizzo">`:''}${tab(B.righe)}${fir(B.firme)}</div>`;B.items.forEach(it=>b+=`<div class="sch"><h3>${esc(it.t)}</h3>${tab(it.righe)}${fir(it.firme)}</div>`)}
+ return `<div class="rap">${demo}<h1>Rapporto di rilievo di infortunio in ambito ferroviario</h1><div><b>${esc(titolo(v))}</b></div>${v.f.protocollo?`<div>Protocollo ${esc(v.f.protocollo)}</div>`:''}<div class="meta">Creato il ${new Date(v.creato).toLocaleString('it-IT')} · app v${VERSIONE}</div>${b}${htmlFascicolo(v,fotos)}</div>`}
+function vedi(soloFF){const w=$('#vista');w.innerHTML=`<div class="bar"><b>${soloFF?'Fascicolo fotografico':'Rapporto finito'}</b><button class="btn sm" data-act="chiudiVista">Chiudi</button></div><div id="vr"></div>`;
+ $('#vr').attachShadow({mode:'open'}).innerHTML='<style>'+CSSR+'</style>'+corpo(cur,curFoto,soloFF);w.hidden=false;w.scrollTop=0;document.body.style.overflow='hidden'}
+function chiudiVista(){$('#vista').hidden=true;$('#vista').innerHTML='';document.body.style.overflow=''}
+function htmlEsportato(v,fotos){const dati=JSON.stringify({app:APP,versione:VERSIONE,verbale:v,foto:fotos}).replace(/</g,'\\u003c');
+ return `<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rapporto infortunio – ${esc(titolo(v))}</title><style>body{margin:0}${CSSR}</style></head><body><div class="rap stampa"><button onclick="print()">Stampa o salva in PDF</button></div>${corpo(v,fotos)}
+<script type="application/json" id="dati-rilievo">${dati}<\/script></body></html>`}
+function nomeFile(v){const f=v.f;const s=[f.data,(f.ora||'').replace(':',''),stazTxt(f)].filter(Boolean).join('_').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\w-]+/g,'_').slice(0,70);return 'infortunio_'+(s||v.id)+'.html'}
+async function fileDi(v){const fotos=v===cur?curFoto:await fotoDi(v.id);return new File([htmlEsportato(v,fotos)],nomeFile(v),{type:'text/html'})}
+
+/* ---------- esportazione ---------- */
+// Dentro Claude il salvataggio passa da "downloads"; nell'app installata, dal browser o dal telefono.
+let DL=null;if(window.claude&&window.claude.use)window.claude.use('downloads').then(d=>DL=d).catch(()=>{});
+async function salvaFile(file){if(DL){try{await DL.save({filename:file.name,data:file})}catch(x){throw new Error(x.code==='declined'?'Salvataggio annullato':'Il file non è stato salvato')}return}
+ if(window.claude)throw new Error('In questa anteprima il salvataggio non è disponibile');
+ const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=file.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+async function esporta(v){await salvaFile(await fileDi(v));v.esp=Math.max(Date.now(),v.agg||0);await dbPut('verbali',v)}
+async function condividi(v){const file=await fileDi(v);
+ if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:'Rapporto infortunio',text:titolo(v)})}catch(e){if(e.name!=='AbortError')toast('Condivisione non disponibile qui: usa Esporta')}}
+ else toast('Condivisione non disponibile qui: usa Esporta')}
+async function espTutti(){const vs=(await dbAll('verbali')).filter(v=>!esportato(v));let n=0;try{for(const v of vs){await esporta(v);n++;await new Promise(r=>setTimeout(r,800))}toast(n+' file salvati')}catch(x){toast(x.message)}home()}
+async function elimEsp(){const vs=(await dbAll('verbali')).filter(esportato);if(!vs.length)return;
+ if(!await ask(`Eliminare dal telefono ${vs.length} rapporti già esportati? Prima assicurati di averli copiati sul server.`))return;
+ for(const v of vs){for(const f of await fotoDi(v.id))await dbDel('foto',f.id);await dbDel('verbali',v.id)}toast('Rapporti eliminati');home()}
+const immOk=s=>typeof s==='string'&&/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]*$/.test(s);
+$('#fImp').onchange=async e=>{const file=e.target.files[0];e.target.value='';if(!file)return;
+ try{const txt=await file.text();const m=/<script type="application\/json" id="dati-rilievo">([\s\S]*?)<\/script>/.exec(txt);const d=JSON.parse(m?m[1]:txt),v=d.verbale;
+  if(d.app!==APP||!v||!/^[a-z0-9]+$/.test(v.id)||!Array.isArray(v.persone)||!Array.isArray(v.comunicazioni))throw 0;
+  const foto=(d.foto||[]).filter(f=>immOk(f.data)&&/^[a-z0-9]+$/.test(f.id));for(const k of['firma_op','firma_visto'])if(v.f[k]&&!immOk(v.f[k]))v.f[k]='';
+  if((await dbAll('verbali')).some(x=>x.id===v.id)){if(!await ask('Questo rapporto è già presente. Sostituirlo con quello del file?'))return;for(const f of await fotoDi(v.id))await dbDel('foto',f.id)}
+  v.esp=0;v.agg=Date.now();await dbPut('verbali',v);for(const f of foto)await dbPut('foto',{...f,vid:v.id});toast('Rapporto importato');home()}
+ catch(err){toast('File non riconosciuto: serve un file esportato da questa app')}};
+
+/* ---------- rapporto di esempio, dati inventati ---------- */
+function fotoDemo(tipo){const c=document.createElement('canvas');c.width=1200;c.height=800;const x=c.getContext('2d');const R=(k,a,b,w,h)=>{x.fillStyle=k;x.fillRect(a,b,w,h)};
+ if(tipo<2){R('#b9cbd6',0,0,1200,330);R('#6d7478',0,330,1200,90);R('#8f9698',0,420,1200,380);R('#e2b93b',0,440,1200,26);R('#2f6f6b',120,110,960,270);for(let i=0;i<6;i++)R('#dfeaf0',170+i*150,160,100,90);R('#c9d2d6',560,150,90,230);if(tipo){R('#5e7f93',470,520,330,90);x.fillStyle='#c62828';x.beginPath();x.arc(610,480,26,0,7);x.fill()}}
+ else if(tipo===2){R('#d5dcdf',0,0,1200,800);R('#2f6f6b',0,0,250,800);R('#2f6f6b',950,0,250,800);R('#59656a',250,520,700,70);R('#e2b93b',250,590,700,20);R('#3b4448',250,610,700,190);R('#7a9db2',420,535,300,30)}
+ else{R('#8f9698',0,0,1200,800);for(let i=0;i<7;i++)R('#7d8486',i*200,0,6,800);R('#e2b93b',0,120,1200,60);x.fillStyle='#5e7f93';x.beginPath();x.ellipse(620,460,300,150,.2,0,7);x.fill();R('#fff',240,690,700,26);for(let i=0;i<14;i++)R(i%2?'#fff':'#222',240+i*50,690,50,26)}
+ R('#0009',0,740,1200,60);x.fillStyle='#fff';x.font='30px sans-serif';x.fillText('Immagine disegnata, solo per l\'esempio',30,781);return c.toDataURL('image/jpeg',.8)}
+function firmaDemo(){const c=document.createElement('canvas');c.width=340;c.height=110;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,340,110);x.strokeStyle='#0a1f5c';x.lineWidth=2.5;x.beginPath();x.moveTo(20,70);x.bezierCurveTo(60,0,70,120,110,50);x.bezierCurveTo(140,10,150,100,190,55);x.bezierCurveTo(220,30,250,90,320,45);x.stroke();return c.toDataURL('image/jpeg',.8)}
+async function demo(){const id=uid(),G='#555555',l=(a,b,c,d,dash)=>({t:'linea',a:[a,b],b:[c,d],c:G,w:4,dash:!!dash}),t=(x,y,s)=>({t:'testo',x,y,r:0,s,c:'#111111'});
+ const v={id,demo:true,creato:Date.now(),agg:Date.now(),esp:0,f:{protocollo:'ESEMPIO 001',data:oggi(),ora:'08:25',prov:'Genova',stazione:'Genova Brignole',comune:'Genova',pattuglia:'Pattuglia 1',operatori:'Operatore Uno, Operatore Due',ora_arrivo:'08:32',reparto:'Reparto di esempio',
+  chiamata:['Sala operativa','Personale ferroviario'],chiamata_da:'Capotreno del treno 00000',enti:['118 / ambulanza','Personale FS / ferroviario'],enti_presenti:'Capotreno',enti_dopo:'118',enti_ora:'08:41',
+  linea:'Linea di esempio',binario:'5',marciapiede:'3',punto:'Marciapiede del binario 5, davanti alla seconda porta della terza carrozza',area:['Marciapiede ferroviario'],contesto:['Durante la discesa','In prossimità del convoglio'],
+  treno:'00000',treno_cat:'Regionale',impresa:'Impresa di esempio',treno_data:oggi(),treno_ora:'08:20',treno_da:'Savona',treno_a:'Sestri Levante',treno_dir:'Levante',carr_n:'3',carr_id:'00 00 0000 000-0',carr_tipo:['Rock','Doppio piano'],interno:['Porta di accesso','Gradini'],
+  meteo:['Pioggia'],piano:['Bagnato','Scivoloso','Presenza di dislivelli'],superficie:['Pavimentazione ferroviaria / banchina'],luce:['Artificiale sufficiente'],elementi:['Segnaletica'],descr_area:'Marciapiede rettilineo, coperto da pensilina. Acqua portata dai viaggiatori in corrispondenza della porta.',tracce:'Chiazza d\'acqua di circa 60 x 30 cm. Nessun\'altra traccia.',
+  ril:['Descrizione dell\'area effettuata','Punto esatto individuato','Misurazioni effettuate'],constatato:'Gradino della carrozza e marciapiede bagnati. Dislivello tra gradino e marciapiede: 18 cm. Distanza orizzontale: 9 cm.',foto_tipi:['Fotografie panoramiche','Fotografie di dettaglio','Fotografie del convoglio / carrozza'],foto_supp:'Telefono di servizio',foto_aut:'Operatore Due',plan:['Schizzo descrittivo','Misurazioni riportate'],
+  fonti:['Constatazione diretta degli operatori','Verbali dei testimoni (se acquisiti)'],circ:['Scivolamento','Caduta','Durante salita / discesa'],dinamica:'CONSTATATO: gradino e marciapiede bagnati, treno fermo con porte aperte.\nRIFERITO: il testimone dichiara che la donna, scendendo, ha appoggiato il piede destro sul bordo del gradino ed è scivolata sul marciapiede.\nDESUNTO: la caduta è compatibile con lo scivolamento sul gradino bagnato durante la discesa.',riscontri:'Da acquisire le immagini di videosorveglianza del binario 5.',
+  informati:['RFI','Impresa ferroviaria'],da_fare:'Richiedere le immagini di videosorveglianza.',redattore:'Operatore Uno',data_red:oggi(),firma_op:firmaDemo(),allegati:['Fotografie','Planimetria / schizzo'],
+  acc:['Richiesta / acquisizione video'],acc_a:'RFI',ff_titolo:'Fascicolo fotografico',ff_sotto:'Infortunio al binario 5',ff_autore:'Operatore Due',ff_per:'2',ff_righe:'2'},
+ persone:[{_id:uid(),ruolo:[INF],cognome:'Esempio',nome:'Anna',nascita_luogo:'Genova',nascita_data:'1960-01-01',residenza:'Via di prova 1, Genova',telefono:'000 0000001',email:'anna.esempio@example.com',documento:'Carta d\'identità ESEMPIO 001',doc_ril:'Comune di esempio',ferito:'Sì',ambulanza:'Sì',assistenza:'Pubblica Assistenza di esempio',ps:'Pronto Soccorso di esempio',verbale:'No',note:'Riferiva dolore al polso destro.'},
+  {_id:uid(),ruolo:['Testimone'],cognome:'Prova',nome:'Luca',residenza:'Via di prova 2, Genova',telefono:'000 0000002',email:'luca.prova@example.com',ferito:'No',verbale:'Sì'},{_id:uid(),ruolo:[PF],cognome:'Fittizio',nome:'Marco',telefono:'000 0000003',email:'marco.fittizio@example.com',mansione:'Capotreno',datore:'Impresa di esempio',cap_n:'Abilitazione di esempio 000',cap_ril:'Impresa di esempio',ab_linea:'Sì',ab_linee:'Linea di esempio',ab_ril:'Impresa di esempio',ferito:'No',verbale:'No'},
+  {_id:uid(),ruolo:[PF],cognome:'Inventato',nome:'Paolo',telefono:'000 0000004',mansione:'Macchinista',datore:'Impresa di esempio',lic_n:'Licenza di esempio 000',ab_linea:'Sì',ab_linee:'Linea di esempio',ab_ril:'Impresa di esempio',ferito:'No',verbale:'No'}],
+ comunicazioni:[{_id:uid(),ente:'RFI',ref:'Sala operativa',data:oggi(),ora:'08:50',modo:'Telefono',contenuto:'Comunicato l\'infortunio, richiesta conservazione delle immagini del binario 5.'}],
+ schizzo:{objs:[l(0,150,1200,150),l(0,205,1200,205),t(20,110,'Binario 5'),l(0,300,1200,300),l(0,335,1200,335,1),t(20,480,'Marciapiede 3'),l(0,650,1200,650),l(0,730,1200,730),l(0,785,1200,785),t(20,840,'Binario 6'),{t:'veicolo',x:640,y:178,r:0,lab:'3',k:'carr',c:'#1565c0'},{t:'veicolo',x:190,y:178,r:0,lab:'2',k:'carr',c:'#1565c0'},{t:'pedone',x:690,y:395,r:90,lab:'I',c:'#c62828'},{t:'pedone',x:860,y:440,r:180,lab:'T1',c:'#2e7d32'},{t:'urto',x:690,y:312},{t:'freccia',a:[690,245],b:[690,290],c:'#c62828',w:4},t(730,560,'dislivello 18 cm')]}};
+ await dbPut('verbali',v);const did=['Panoramica del marciapiede e del treno fermo al binario 5.','Punto dell\'infortunio, davanti alla seconda porta della carrozza 3.','Particolare del gradino bagnato.','Particolare dell\'acqua sul marciapiede, con riferimento metrico.'];
+ for(let i=0;i<4;i++)await dbPut('foto',{id:uid()+i,vid:id,n:i+1,data:fotoDemo(i),did:did[i],ora:new Date().toISOString()});
+ apri(id)}
+
+/* ---------- avvio ---------- */
+(async()=>{await openDB();try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{})}catch(e){}
+ home()})();
+
+</script>
+</body>
+</html>
